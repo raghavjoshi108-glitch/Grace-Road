@@ -10,3 +10,12 @@ coverage/
 *.map
 *.d.ts
 *.tsbuildinfo
+.android/
+.bash*
+.config/
+.gemini/
+.gitconfig
+.gradle/
+.local/
+.profile
+raghavjoshi108-glitch/
