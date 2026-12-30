@@ -1594,9 +1594,13 @@
           .replace(/"/g, '&quot;');
       }
 
-      function getCurrentDevotional() {
+      function getCurrentDevotionalIndex() {
         const idx = (getDayOfYear() + state.verseOffset) % DEVOTIONALS.length;
-        return DEVOTIONALS[(idx + DEVOTIONALS.length) % DEVOTIONALS.length];
+        return (idx + DEVOTIONALS.length) % DEVOTIONALS.length;
+      }
+
+      function getCurrentDevotional() {
+        return DEVOTIONALS[getCurrentDevotionalIndex()];
       }
 
       function getCurrentMonthKey() {
@@ -1622,38 +1626,83 @@
         }
       }
 
-      /* Speech Synthesis */
+      /* Realistic Female Audio Player (replaces robotic browser TTS) */
+      let activeAudio = null;
+      let audioGapTimer = null;
+      let audioRunToken = 0;
+
       function stopSpeech() {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
+        audioRunToken += 1;
+        if (audioGapTimer) {
+          clearTimeout(audioGapTimer);
+          audioGapTimer = null;
+        }
+        if (activeAudio) {
+          activeAudio.onended = null;
+          activeAudio.onerror = null;
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio = null;
         }
         isSpeaking = false;
         document.getElementById('homeListenLabel').textContent = 'Listen Aloud';
         document.getElementById('commutePlayLabel').textContent = 'Play Devotional';
       }
 
-      function speakText(text, sourceBtn) {
-        if (!('speechSynthesis' in window)) {
-          showToast('Audio read-aloud is not supported in this browser');
-          return;
-        }
+      function playAudioQueue(urls, sourceBtn) {
         if (isSpeaking) {
           stopSpeech();
           return;
         }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = state.speechRate || 1.0;
-        utter.lang = 'en-US';
-        utter.onend = () => stopSpeech();
-        utter.onerror = () => stopSpeech();
+        stopSpeech();
+        const token = audioRunToken;
         isSpeaking = true;
         if (sourceBtn === 'home') {
           document.getElementById('homeListenLabel').textContent = 'Stop Audio';
         } else {
           document.getElementById('commutePlayLabel').textContent = 'Stop Audio';
         }
-        window.speechSynthesis.speak(utter);
+
+        let idx = 0;
+        const playNext = () => {
+          if (token !== audioRunToken) return;
+          if (idx >= urls.length) {
+            stopSpeech();
+            return;
+          }
+          const audio = new Audio(urls[idx]);
+          audio.preload = 'auto';
+          audio.playbackRate = state.speechRate || 1.0;
+          audio.preservesPitch = true;
+          activeAudio = audio;
+
+          audio.onended = () => {
+            if (token !== audioRunToken) return;
+            idx += 1;
+            if (idx >= urls.length) {
+              stopSpeech();
+            } else {
+              audioGapTimer = setTimeout(playNext, 380);
+            }
+          };
+
+          audio.onerror = () => {
+            if (token !== audioRunToken) return;
+            stopSpeech();
+            showToast('Audio unavailable right now — check your connection once to cache offline.');
+          };
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (token !== audioRunToken) return;
+              stopSpeech();
+              showToast('Tap Play again to start audio.');
+            });
+          }
+        };
+
+        playNext();
       }
 
       function shareWhatsApp(text) {
@@ -2009,8 +2058,8 @@
 
       /* Home & Faith Audio + Share */
       document.getElementById('homeListenBtn').addEventListener('click', () => {
-        const dev = getCurrentDevotional();
-        speakText(dev.ref + '. ' + dev.text + ' ' + dev.reflection, 'home');
+        const idx = getCurrentDevotionalIndex();
+        playAudioQueue(['./audio/dev-' + idx + '.mp3'], 'home');
       });
 
       document.getElementById('homeShareBtn').addEventListener('click', () => {
@@ -2019,8 +2068,8 @@
       });
 
       document.getElementById('faithListenBtn').addEventListener('click', () => {
-        const dev = getCurrentDevotional();
-        speakText(dev.ref + '. ' + dev.text + ' ' + dev.reflection, 'commute');
+        const idx = getCurrentDevotionalIndex();
+        playAudioQueue(['./audio/dev-' + idx + '.mp3'], 'commute');
       });
 
       document.getElementById('faithShareBtn').addEventListener('click', () => {
@@ -2048,17 +2097,20 @@
       });
 
       document.getElementById('commutePlayBtn').addEventListener('click', () => {
-        const dev = getCurrentDevotional();
-        const script = state.driveMode === 'morning'
-          ? 'Good morning, ' + state.name + '. Today\'s verse from ' + dev.ref + '. ' + dev.text + ' Reflection: ' + dev.reflection + ' Wishing you a calm and steady day ahead.'
-          : 'Welcome off duty, ' + state.name + '. Take a slow breath as you head home. ' + dev.ref + '. ' + dev.text + ' Release today\'s weight and rest peacefully tonight.';
-        speakText(script, 'commute');
+        const idx = getCurrentDevotionalIndex();
+        const queue = state.driveMode === 'morning'
+          ? ['./audio/commute-morning-intro.mp3', './audio/dev-' + idx + '.mp3', './audio/commute-morning-outro.mp3']
+          : ['./audio/commute-evening-intro.mp3', './audio/dev-' + idx + '.mp3', './audio/commute-evening-outro.mp3'];
+        playAudioQueue(queue, 'commute');
       });
 
       document.getElementById('commuteSpeedBtn').addEventListener('click', () => {
         const rates = [0.9, 1.0, 1.15];
         const nextIdx = (rates.indexOf(state.speechRate) + 1) % rates.length;
         state.speechRate = rates[nextIdx];
+        if (activeAudio) {
+          activeAudio.playbackRate = state.speechRate;
+        }
         saveState();
         renderCommute();
         showToast('Audio speed: ' + state.speechRate.toFixed(1) + 'x');

@@ -140,6 +140,33 @@ describe('GraceRoad HTTP server', () => {
     assert.match(routeRes.headers['content-type'] || '', /^text\/html/i);
     assert.match(routeRes.body, /GraceRoad/);
   });
+
+  it('serves audio/*.mp3 with audio/mpeg, Accept-Ranges, and 206 partial content', async () => {
+    const res = await requestRaw(port, 'GET', '/audio/dev-0.mp3');
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.headers['content-type'], 'audio/mpeg');
+    assert.equal(res.headers['accept-ranges'], 'bytes');
+    assertSecurityHeaders(res.headers);
+
+    const rangeRes = await new Promise((resolve, reject) => {
+      const req = require('node:http').request(
+        { host: '127.0.0.1', port, method: 'GET', path: '/audio/dev-0.mp3', headers: { Range: 'bytes=0-15' } },
+        (r) => {
+          const chunks = [];
+          r.on('data', (c) => chunks.push(c));
+          r.on('end', () => resolve({ statusCode: r.statusCode, headers: r.headers, body: Buffer.concat(chunks) }));
+        }
+      );
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(rangeRes.statusCode, 206);
+    assert.equal(rangeRes.body.length, 16);
+    assert.match(rangeRes.headers['content-range'] || '', /^bytes 0-15\/\d+$/);
+
+    const badAudio = await requestRaw(port, 'GET', '/audio/../server.js');
+    assert.equal(badAudio.statusCode, 404);
+  });
 });
 
 describe('index.html inline scripts', () => {
@@ -164,6 +191,13 @@ describe('index.html inline scripts', () => {
         `inline script #${idx} has a syntax error`
       );
     });
+  });
+
+  it('uses neural female audio files instead of robotic browser speechSynthesis', () => {
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    assert.doesNotMatch(html, /speechSynthesis|SpeechSynthesisUtterance/);
+    assert.match(html, /playAudioQueue/);
+    assert.match(html, /\.\/audio\/dev-/);
   });
 });
 

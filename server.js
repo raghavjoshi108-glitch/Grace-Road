@@ -22,8 +22,11 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.css': 'text/css; charset=utf-8',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg'
 };
+
+const AUDIO_ROUTE_RE = /^\/audio\/([a-z0-9-]+\.mp3)$/;
 
 function applySecurityHeaders(res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -77,6 +80,63 @@ function serveStaticFile(res, relativeFile, cacheControl, method) {
   });
 }
 
+function serveAudioFile(req, res, filename, method) {
+  const audioRoot = path.join(APP_ROOT, 'audio');
+  const resolved = path.resolve(audioRoot, filename);
+  if (!resolved.startsWith(audioRoot + path.sep)) {
+    sendText(res, 404, 'Not Found', method);
+    return;
+  }
+
+  fs.stat(resolved, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
+      sendText(res, 404, 'Not Found', method);
+      return;
+    }
+
+    const total = stats.size;
+    const rangeHeader = req.headers.range;
+    applySecurityHeaders(res);
+
+    if (rangeHeader && typeof rangeHeader === 'string' && rangeHeader.startsWith('bytes=')) {
+      const [startStr, endStr] = rangeHeader.replace('bytes=', '').split('-');
+      const start = startStr ? Number.parseInt(startStr, 10) : 0;
+      const end = endStr ? Number.parseInt(endStr, 10) : total - 1;
+      if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || end >= total || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${total}` });
+        res.end();
+        return;
+      }
+
+      res.writeHead(206, {
+        'Content-Type': 'audio/mpeg',
+        'Content-Range': `bytes ${start}-${end}/${total}`,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=86400',
+        'Content-Length': end - start + 1
+      });
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(resolved, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': 'audio/mpeg',
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'public, max-age=86400',
+      'Content-Length': total
+    });
+    if (method === 'HEAD') {
+      res.end();
+      return;
+    }
+    fs.createReadStream(resolved).pipe(res);
+  });
+}
+
 function hasDotSegment(pathname) {
   return pathname.split('/').some((segment) => segment.startsWith('.') && segment.length > 0);
 }
@@ -119,6 +179,12 @@ function createServer() {
     const allowlisted = ALLOWED_STATIC_FILES.get(pathname);
     if (allowlisted) {
       serveStaticFile(res, allowlisted.file, allowlisted.cache, method);
+      return;
+    }
+
+    const audioMatch = AUDIO_ROUTE_RE.exec(pathname);
+    if (audioMatch) {
+      serveAudioFile(req, res, audioMatch[1], method);
       return;
     }
 
