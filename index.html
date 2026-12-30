@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GraceRoad — Daily Companion for the Road, Faith & Rest</title>
+  <meta name="description" content="Private offline-first daily companion for hands-free commute audio, Christian faith, solo living, and post-shift rest." />
+  <meta name="theme-color" content="#2D1D14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="GraceRoad — Daily Companion" />
+  <meta property="og:description" content="Commute audio, daily faith, solo-living helper, and post-shift decompression — 100% private on your phone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon.svg" />
+  <meta property="og:url" content="./index.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --bg-subtle: #EDE5D6;
+      --card: #FFFDF9;
+      --ink: #2D1D14;
+      --ink-muted: #6E5849;
+      --accent: #B45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --hero-bg: linear-gradient(145deg, #3A2419 0%, #24160F 100%);
+      --hero-ink: #FAF6EF;
+      --hero-muted: #DFCBB8;
+      --sage: #2F6B4F;
+      --sage-soft: rgba(47, 107, 79, 0.12);
+      --danger: #A6362B;
+      --border: rgba(45, 29, 20, 0.11);
+      --shadow: 0 8px 24px rgba(45, 29, 20, 0.06);
+      --nav-bg: rgba(255, 253, 249, 0.94);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.night {
+      --bg: #161311;
+      --bg-subtle: #201B18;
+      --card: #241F1B;
+      --ink: #F4EDE2;
+      --ink-muted: #B6A696;
+      --accent: #E5A03C;
+      --accent-soft: rgba(229, 160, 60, 0.16);
+      --hero-bg: linear-gradient(145deg, #2D231C 0%, #1C1612 100%);
+      --hero-ink: #FAF4EA;
+      --hero-muted: #CBBBA9;
+      --sage: #69B38A;
+      --sage-soft: rgba(105, 179, 138, 0.16);
+      --danger: #E06C60;
+      --border: rgba(244, 237, 226, 0.10);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(28, 24, 21, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      display: grid;
+      place-items: center;
+      color: #F2C166;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .version-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Main Content */
+    .screen {
+      display: none;
+      padding: 16px;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .greeting-block {
+      margin-bottom: 14px;
+    }
+
+    .date-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .greeting-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 2px 0 0;
+      line-height: 1.25;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border: 1px solid rgba(242, 193, 102, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #F2C166;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .verse-text {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-style: italic;
+      line-height: 1.55;
+      margin: 0 0 8px;
+    }
+
+    .verse-ref {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--hero-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.18s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+      border-color: transparent;
+    }
+
+    .btn-espresso {
+      background: #2D1D14;
+      color: #FAF6EF;
+      border-color: transparent;
+    }
+
+    body.night .btn-espresso {
+      background: #E5A03C;
+      color: #1A1410;
+    }
+
+    .btn-hero {
+      background: rgba(255, 255, 255, 0.13);
+      color: #FAF6EF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-hero-gold {
+      background: #D98A2B;
+      color: #1C120B;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: rgba(166, 54, 43, 0.12);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
+    /* Commute CTA Card */
+    .commute-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      cursor: pointer;
+    }
+
+    .commute-cta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin: 0 0 2px;
+    }
+
+    .commute-cta p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    /* Two-column stat grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 4px 0 8px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Pills & Segmented Controls */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Big Mic Button */
+    .voice-box {
+      text-align: center;
+      padding: 18px 14px;
+      border: 1.5px dashed rgba(180, 83, 9, 0.35);
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+
+    .mic-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.32);
+      transition: transform 0.18s ease;
+      margin-bottom: 10px;
+    }
+
+    .mic-btn.listening {
+      background: var(--danger);
+      animation: pulseRing 1.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(166, 54, 43, 0.45); }
+      70% { box-shadow: 0 0 0 18px rgba(166, 54, 43, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(166, 54, 43, 0); }
+    }
+
+    /* Forms & Inputs */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    /* Lists */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .list-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--ink-muted);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      margin-top: 1px;
+      color: #FFFDF9;
+    }
+
+    .check-circle.done {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .item-title.done {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Chip filters */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #FFFDF9;
+      border-color: transparent;
+    }
+
+    /* Meal Card */
+    .meal-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .meal-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .meal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .meal-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Breathing Circle */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .breath-ring {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.5s ease-in-out, background 0.6s ease;
+      margin-bottom: 14px;
+    }
+
+    .breath-ring.inhale {
+      transform: scale(1.16);
+      background: rgba(180, 83, 9, 0.22);
+    }
+
+    .breath-ring.hold {
+      transform: scale(1.16);
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .breath-ring.exhale {
+      transform: scale(0.92);
+      background: var(--accent-soft);
+    }
+
+    .breath-phase {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .breath-count {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 7, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 20px 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      padding: 12px 16px 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #2D1D14;
+      color: #FAF6EF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 80;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.night .toast {
+      background: #E5A03C;
+      color: #1A1410;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .pin-gate {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .pin-input {
+      max-width: 170px;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 10px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 3v11M8 7h8"/>
+            <path d="M5 20c2.5-3.5 4.8-4.5 7-5.5 2.2 1 4.5 2 7 5.5" stroke="#FAF6EF"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">GraceRoad</span>
+          <span class="version-pill">v1.0</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle Night Mode" title="Night Mode">
+          <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="Settings and Privacy" title="Settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME -->
+    <main id="screen-home" class="screen active">
+      <div class="greeting-block">
+        <div class="date-kicker" id="todayDateLabel"></div>
+        <h1 class="greeting-title" id="greetingHeading">Good evening, Doctor</h1>
+      </div>
+
+      <!-- Daily Scripture Hero -->
+      <section class="card hero-card">
+        <div class="hero-kicker">
+          <span>Today's Scripture</span>
+          <span id="verseDayBadge">Day 1</span>
+        </div>
+        <p class="verse-text" id="homeVerseText"></p>
+        <div class="verse-ref" id="homeVerseRef"></div>
+        <div class="btn-row">
+          <button class="btn btn-hero-gold btn-sm" id="homeListenBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="homeListenLabel">Listen Aloud</span>
+          </button>
+          <button class="btn btn-hero btn-sm" id="homeShareBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            WhatsApp Share
+          </button>
+        </div>
+      </section>
+
+      <!-- Commute CTA -->
+      <section class="card commute-cta" id="jumpCommuteBtn" role="button" tabindex="0">
+        <div>
+          <h3>Start Commute Mode</h3>
+          <p>Play daily devotional audio &amp; capture voice reminders hands-free.</p>
+        </div>
+        <span class="btn btn-primary btn-sm">Open</span>
+      </section>
+
+      <!-- Quick Health Pulse -->
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-label">Hydration</div>
+          <div class="stat-value"><span id="homeWaterVal">0</span><span style="font-size:0.9rem;color:var(--ink-muted)"> / 8</span></div>
+          <div class="stepper">
+            <button class="step-btn" data-water="-1" aria-label="Decrease water">-</button>
+            <button class="step-btn" data-water="1" aria-label="Add water glass">+</button>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sleep Log</div>
+          <div class="stat-value"><span id="homeSleepVal">7.0</span><span style="font-size:0.9rem;color:var(--ink-muted)"> hrs</span></div>
+          <div class="stepper">
+            <button class="step-btn" data-sleep="-0.5" aria-label="Decrease sleep">-</button>
+            <button class="step-btn" data-sleep="0.5" aria-label="Increase sleep">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Snapshot -->
+      <section class="card">
+        <div class="section-title">
+          <span>Today's Snapshot</span>
+          <button class="btn btn-sm" id="jumpHomeTasksBtn">Solo Home</button>
+        </div>
+        <div class="list-item">
+          <div class="list-left">
+            <div>
+              <div class="item-title" id="snapTasksText">0 errands pending</div>
+              <div class="item-sub">Synced with Commute voice capture</div>
+            </div>
+          </div>
+          <span class="badge badge-accent" id="snapTasksBadge">0</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left">
+            <div>
+              <div class="item-title" id="snapBillsText">All monthly bills up to date</div>
+              <div class="item-sub">Recurring solo-home reminders</div>
+            </div>
+          </div>
+          <span class="badge badge-sage" id="snapBillsBadge">Clear</span>
+        </div>
+        <div class="list-item">
+          <div class="list-left">
+            <div>
+              <div class="item-title" id="snapBibleText">Bible-in-a-Year progress</div>
+              <div class="item-sub" id="snapBibleSub">Tap Faith tab to mark today's reading</div>
+            </div>
+          </div>
+          <span class="badge" id="snapBibleBadge">0/365</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: COMMUTE -->
+    <main id="screen-commute" class="screen">
+      <div class="greeting-block">
+        <div class="date-kicker">1-Hour Daily Road Companion</div>
+        <h1 class="greeting-title">Commute Mode</h1>
+      </div>
+
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" id="modeMorningBtn" data-drive="morning">Morning Drive</button>
+        <button class="seg-btn" id="modeEveningBtn" data-drive="evening">Evening Return</button>
+      </div>
+
+      <!-- Spoken Audio Devotional -->
+      <section class="card hero-card">
+        <div class="hero-kicker">
+          <span id="commuteAudioTitle">Morning Devotional Audio</span>
+          <span id="commuteSpeedBadge">1.0x</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.9rem;color:var(--hero-muted);" id="commuteAudioPreview"></p>
+        <div class="btn-row">
+          <button class="btn btn-hero-gold" id="commutePlayBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="commutePlayLabel">Play Devotional</span>
+          </button>
+          <button class="btn btn-hero" id="commuteSpeedBtn">Speed: 1.0x</button>
+        </div>
+      </section>
+
+      <!-- Hands-Free Voice-to-Task -->
+      <section class="card">
+        <div class="section-title"><span>Voice-to-Task Capture</span></div>
+        <div class="voice-box">
+          <button class="mic-btn" id="voiceCaptureBtn" aria-label="Tap to speak reminder">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+          <div style="font-weight:700;font-size:0.95rem;" id="voiceStatusText">Tap mic to speak an errand or note</div>
+          <div class="muted-note">Saves straight into your Solo Home checklist.</div>
+        </div>
+        <div class="input-row">
+          <input type="text" id="commuteQuickTaskInput" placeholder="Or type a quick errand..." />
+          <button class="btn btn-primary" id="commuteQuickAddBtn">Add</button>
+        </div>
+      </section>
+
+      <!-- Audio Queue Shortcuts -->
+      <section class="card">
+        <div class="section-title">
+          <span>Audio Queue Shortcuts</span>
+          <button class="btn btn-sm" id="toggleAddLinkBtn">+ Add Link</button>
+        </div>
+        <div id="addLinkForm" style="display:none;margin-bottom:12px;">
+          <div class="field-group">
+            <input type="text" id="newAudioTitle" placeholder="Playlist or podcast name (e.g. Worship Hymns)" />
+          </div>
+          <div class="field-group">
+            <input type="url" id="newAudioUrl" placeholder="https://..." />
+          </div>
+          <button class="btn btn-primary btn-sm btn-full" id="saveAudioLinkBtn">Save to Audio Queue</button>
+        </div>
+        <div id="audioLinksList"></div>
+      </section>
+    </main>
+
+    <!-- SCREEN 3: FAITH -->
+    <main id="screen-faith" class="screen">
+      <div class="greeting-block">
+        <div class="date-kicker">Word, Gratitude &amp; Peace</div>
+        <h1 class="greeting-title">Faith &amp; Prayer</h1>
+      </div>
+
+      <!-- Daily Reflection -->
+      <section class="card">
+        <div class="section-title">
+          <span>Daily Reflection</span>
+          <button class="btn btn-sm" id="nextVerseBtn">Next Verse</button>
+        </div>
+        <p class="verse-text" style="color:var(--ink);" id="faithVerseText"></p>
+        <div style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-bottom:8px;" id="faithVerseRef"></div>
+        <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-muted);" id="faithReflectionText"></p>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" id="faithListenBtn">Listen</button>
+          <button class="btn btn-sm" id="faithShareBtn">Share on WhatsApp</button>
+        </div>
+      </section>
+
+      <!-- Bible-in-a-Year Tracker -->
+      <section class="card">
+        <div class="section-title">
+          <span>Bible-in-a-Year</span>
+          <span class="badge badge-accent" id="bibleStreakBadge">0-day streak</span>
+        </div>
+        <div class="muted-note" id="biblePlanPassage">Today's suggested reading: Psalms &amp; Gospel</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bibleProgressFill" style="width:0%"></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-size:0.84rem;font-weight:600;" id="bibleCountLabel">0 of 365 days completed</span>
+          <button class="btn btn-espresso btn-sm" id="markBibleDayBtn">Mark Today Done</button>
+        </div>
+      </section>
+
+      <!-- PIN-Locked Prayer & Gratitude Journal -->
+      <section class="card">
+        <div class="section-title">
+          <span>Private Prayer Journal</span>
+          <button class="btn btn-sm" id="lockJournalBtn" style="display:none;">Lock</button>
+        </div>
+
+        <!-- Locked State -->
+        <div id="journalLockedView" class="pin-gate" style="display:none;">
+          <div style="font-weight:700;font-size:0.96rem;">Journal is PIN-Protected</div>
+          <p class="muted-note">Enter your 4-digit PIN to view or add private prayers.</p>
+          <input type="password" inputmode="numeric" maxlength="4" class="pin-input" id="unlockPinInput" placeholder="••••" />
+          <button class="btn btn-primary btn-sm" id="unlockPinBtn">Unlock Journal</button>
+        </div>
+
+        <!-- Unlocked State -->
+        <div id="journalUnlockedView">
+          <div id="noPinBanner" style="display:none;background:var(--bg-subtle);padding:10px 12px;border-radius:12px;margin-bottom:12px;font-size:0.82rem;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span>Add a 4-digit PIN in Settings to lock prayers.</span>
+            <button class="btn btn-sm" id="quickSetPinBtn">Set PIN</button>
+          </div>
+          <textarea id="prayerInput" placeholder="Write a prayer for a patient, family member, or something you are thankful for..."></textarea>
+          <div class="chips" id="prayerCategoryChips">
+            <button class="chip active" data-cat="Patient">Patient</button>
+            <button class="chip" data-cat="Family">Family</button>
+            <button class="chip" data-cat="Personal">Personal</button>
+            <button class="chip" data-cat="Gratitude">Gratitude</button>
+          </div>
+          <button class="btn btn-primary btn-full btn-sm" id="addPrayerBtn">Save to Prayer Journal</button>
+
+          <div class="chips" id="prayerFilterChips" style="margin-top:14px;">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="active">Praying</button>
+            <button class="chip" data-filter="answered">Answered</button>
+          </div>
+          <div id="prayerList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCREEN 4: SOLO HOME -->
+    <main id="screen-homeadmin" class="screen">
+      <div class="greeting-block">
+        <div class="date-kicker">Zero-Friction Solo Living</div>
+        <h1 class="greeting-title">Solo Home</h1>
+      </div>
+
+      <!-- Grocery & Errands Checklist -->
+      <section class="card">
+        <div class="section-title">
+          <span>Groceries &amp; Errands</span>
+          <button class="btn btn-sm" id="clearDoneTasksBtn">Clear Done</button>
+        </div>
+        <div class="input-row" style="margin-bottom:10px;">
+          <input type="text" id="newTaskInput" placeholder="Add milk, eggs, dry cleaning..." />
+          <button class="btn btn-primary" id="addTaskBtn">Add</button>
+        </div>
+        <div id="tasksList"></div>
+      </section>
+
+      <!-- 15-Minute Bachelor Meals -->
+      <section class="card">
+        <div class="section-title">
+          <span>15-Minute Healthy Meals</span>
+          <button class="btn btn-sm" id="shuffleMealsBtn">Rotate Ideas</button>
+        </div>
+        <p class="muted-note" style="margin-bottom:12px;">Quick single-serving meals for tired evenings. Tap to push ingredients straight to your grocery list.</p>
+        <div id="mealsList"></div>
+      </section>
+
+      <!-- Monthly Bills & Home Admin -->
+      <section class="card">
+        <div class="section-title">
+          <span>Monthly Bills &amp; Admin</span>
+          <button class="btn btn-sm" id="toggleAddBillBtn">+ Add Bill</button>
+        </div>
+        <div id="addBillForm" style="display:none;margin-bottom:12px;">
+          <div class="input-row">
+            <input type="text" id="newBillName" placeholder="Bill name (e.g. Car Service)" />
+            <input type="number" id="newBillDay" placeholder="Due day" min="1" max="31" style="max-width:100px;" />
+          </div>
+          <button class="btn btn-primary btn-sm btn-full" style="margin-top:8px;" id="saveBillBtn">Save Recurring Bill</button>
+        </div>
+        <div id="billsList"></div>
+      </section>
+    </main>
+
+    <!-- SCREEN 5: UNWIND -->
+    <main id="screen-unwind" class="screen">
+      <div class="greeting-block">
+        <div class="date-kicker">Doctor's Recovery &amp; Inner Circle</div>
+        <h1 class="greeting-title">Unwind &amp; Reset</h1>
+      </div>
+
+      <!-- 3-Minute Off-Duty Switch -->
+      <section class="card">
+        <div class="section-title"><span>3-Minute Off-Duty Switch</span></div>
+        <p class="muted-note">Step out of hospital mode with 4-7-8 paced breathing before heading into your evening.</p>
+        <div class="breath-wrap">
+          <div class="breath-ring" id="breathRing">
+            <div class="breath-phase" id="breathPhase">Ready</div>
+            <div class="breath-count" id="breathCount">4-7-8</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="breathStartBtn">Start Breathing</button>
+            <button class="btn btn-sm" id="breathResetBtn">Reset</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <label class="field-label" for="brainDumpInput">Leave the Shift Behind (Private Release Note)</label>
+          <textarea id="brainDumpInput" placeholder="Type anything heavy from today's rounds and tap Release to clear your mind..."></textarea>
+          <button class="btn btn-sage btn-sm btn-full" style="margin-top:8px;" id="releaseDumpBtn">Release &amp; Clear</button>
+        </div>
+      </section>
+
+      <!-- Personal Health Check -->
+      <section class="card">
+        <div class="section-title"><span>Daily Health Check</span></div>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Water Intake</div>
+            <div class="item-sub">Target: 8 glasses</div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-water="-1">-</button>
+            <strong id="unwindWaterVal" style="min-width:28px;text-align:center;">0</strong>
+            <button class="step-btn" data-water="1">+</button>
+          </div>
+        </div>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Sleep Hours</div>
+            <div class="item-sub">Target: 7.5 hrs</div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" data-sleep="-0.5">-</button>
+            <strong id="unwindSleepVal" style="min-width:36px;text-align:center;">7.0</strong>
+            <button class="step-btn" data-sleep="0.5">+</button>
+          </div>
+        </div>
+        <div class="list-item">
+          <div>
+            <div class="item-title">20-Minute Walk / Stretch</div>
+            <div class="item-sub">Protect energy &amp; mobility</div>
+          </div>
+          <button class="btn btn-sm" id="walkToggleBtn">Mark Done</button>
+        </div>
+      </section>
+
+      <!-- Inner Circle Nudges -->
+      <section class="card">
+        <div class="section-title">
+          <span>Inner Circle Nudges</span>
+          <button class="btn btn-sm" id="toggleAddPersonBtn">+ Add</button>
+        </div>
+        <p class="muted-note" style="margin-bottom:10px;">Stay close with the few people who matter most during busy clinic weeks.</p>
+        <div id="addPersonForm" style="display:none;margin-bottom:12px;">
+          <div class="field-group">
+            <input type="text" id="newPersonName" placeholder="Name (e.g. Mom, Pastor Samuel, Best Friend)" />
+          </div>
+          <div class="field-group">
+            <input type="text" id="newPersonRelation" placeholder="Role (e.g. Family, Friend, Fellowship)" />
+          </div>
+          <button class="btn btn-primary btn-sm btn-full" id="savePersonBtn">Add to Inner Circle</button>
+        </div>
+        <div id="circleList"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      GraceRoad v1.0 &middot; 100% Private Phone-Only Companion
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="commute">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>Commute</span>
+      </button>
+      <button class="nav-btn" data-tab="faith">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Faith</span>
+      </button>
+      <button class="nav-btn" data-tab="homeadmin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Solo Home</span>
+      </button>
+      <button class="nav-btn" data-tab="unwind">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Unwind</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Welcome Setup Modal (First Launch) -->
+  <div class="modal-backdrop" id="welcomeModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Welcome to GraceRoad</h2>
+      </div>
+      <p class="muted-note" style="margin-bottom:14px;">A calm, private companion for your daily commute, faith rhythm, solo home, and post-shift rest. Everything stays strictly on this phone.</p>
+      <div class="field-group">
+        <label class="field-label" for="welcomeNameInput">How should GraceRoad greet you?</label>
+        <input type="text" id="welcomeNameInput" placeholder="e.g. Doctor or Dr. Thomas" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="welcomePinInput">Optional 4-Digit PIN for Private Prayer Journal</label>
+        <input type="password" inputmode="numeric" maxlength="4" id="welcomePinInput" placeholder="Leave blank to skip for now" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-full" id="welcomeSaveBtn">Enter GraceRoad</button>
+        <button class="btn btn-full" id="welcomeSkipBtn">Skip for now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Privacy Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Settings &amp; Privacy</h2>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings">&times;</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="settingsNameInput">Display Name</label>
+        <input type="text" id="settingsNameInput" placeholder="Doctor" />
+      </div>
+
+      <div class="field-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <label class="field-label" for="settingsPinInput" style="margin-bottom:0;">4-Digit Prayer Journal PIN</label>
+          <button type="button" class="btn btn-sm" id="removePinBtn" style="display:none;padding:4px 10px;font-size:0.74rem;">Remove PIN</button>
+        </div>
+        <input type="password" inputmode="numeric" maxlength="4" id="settingsPinInput" placeholder="4 digits" />
+      </div>
+
+      <button class="btn btn-primary btn-full" style="margin-bottom:16px;" id="saveSettingsBtn">Save Preferences</button>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px;">
+        <div class="field-label">Phone-Only Data Backup</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="exportBackupBtn">Download Backup</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Restore Backup
+            <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <span class="muted-note">GraceRoad <strong>v1.0</strong> &middot; Offline PWA</span>
+        <button class="btn btn-danger btn-sm" id="resetDataBtn">Reset App</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'graceroad_state_v1';
+
+      // Public-domain KJV (1611) verses paired with original daily reflections for a healer on the road
+      const DEVOTIONALS = [
+        {
+          ref: 'Psalm 121:8 (KJV)',
+          text: 'The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.',
+          reflection: 'Every morning commute and late-night return is held in steady hands. Drive with a calm spirit today, knowing your steps and your work are watched over.'
+        },
+        {
+          ref: 'Matthew 11:28 (KJV)',
+          text: 'Come unto me, all ye that labour and are heavy laden, and I will give you rest.',
+          reflection: 'Carrying patients and decisions all day can weigh heavily on your shoulders. When your shift ends, hand back what you cannot fix and allow yourself genuine rest.'
+        },
+        {
+          ref: 'Isaiah 40:31 (KJV)',
+          text: 'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary.',
+          reflection: 'Endurance in medicine comes from quiet renewal, not endless adrenaline. Use this commute hour to breathe deeply and let your strength be restored.'
+        },
+        {
+          ref: 'Philippians 4:6-7 (KJV)',
+          text: 'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.',
+          reflection: 'Before the first consultation begins, name one worry and one blessing out loud. Gratitude shifts the mind from urgency into quiet clarity.'
+        },
+        {
+          ref: 'Proverbs 3:5-6 (KJV)',
+          text: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.',
+          reflection: 'Clinical skill is a gift, and wisdom grows when paired with humility. Ask for clear judgment in every difficult case that comes through your door today.'
+        },
+        {
+          ref: 'Psalm 23:2-3 (KJV)',
+          text: 'He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul.',
+          reflection: 'Even a quiet house after a long shift can become a place of stillness rather than loneliness. Welcome the peace of this evening.'
+        },
+        {
+          ref: 'Joshua 1:9 (KJV)',
+          text: 'Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.',
+          reflection: 'Whether you are stepping into a challenging ward or navigating a quiet season of life, you never walk alone.'
+        },
+        {
+          ref: 'Colossians 3:23 (KJV)',
+          text: 'And whatsoever ye do, do it heartily, as to the Lord, and not unto men.',
+          reflection: 'Compassion shown to a tired patient when nobody is watching is quiet worship. Your steady care matters more than you see.'
+        },
+        {
+          ref: 'Psalm 46:1 (KJV)',
+          text: 'God is our refuge and strength, a very present help in trouble.',
+          reflection: 'In moments of high pressure, pause for one slow breath. Peace is not the absence of emergencies, but a grounded heart inside them.'
+        },
+        {
+          ref: 'James 1:5 (KJV)',
+          text: 'If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.',
+          reflection: 'When a diagnosis is uncertain or a personal choice feels foggy, you are always invited to ask for clear, unhurried wisdom.'
+        }
+      ];
+
+      const BIBLE_READINGS = [
+        'Genesis 1-2 & Matthew 1',
+        'Psalms 1-3 & Mark 1',
+        'Proverbs 1-2 & Luke 1',
+        'Isaiah 40 & John 1',
+        'Psalms 23-25 & Romans 8',
+        'Ecclesiastes 3 & Philippians 4',
+        'Psalms 91 & James 1'
+      ];
+
+      const BACHELOR_MEALS = [
+        { name: 'Paneer Bhurji & Toast', time: '12 min', items: ['Paneer (200g)', 'Onion & Tomato', 'Whole-Wheat Bread', 'Coriander'] },
+        { name: 'Masala 3-Egg Omelette & Curd', time: '10 min', items: ['Eggs', 'Fresh Curd', 'Green Chilli & Onion', 'Butter'] },
+        { name: 'One-Pot Dal Khichdi with Ghee', time: '15 min', items: ['Moong Dal', 'Rice', 'Desi Ghee', 'Cumin & Turmeric'] },
+        { name: 'Grilled Chicken or Tofu Stir-Fry', time: '15 min', items: ['Chicken Breast or Tofu', 'Bell Peppers', 'Garlic & Olive Oil', 'Black Pepper'] },
+        { name: 'Moong Dal Chilla & Mint Curd', time: '14 min', items: ['Moong Dal Batter', 'Ginger', 'Fresh Curd', 'Mint Leaves'] },
+        { name: 'Curd Rice with Roasted Peanuts', time: '10 min', items: ['Cooked Rice', 'Fresh Curd', 'Peanuts', 'Curry Leaves & Mustard'] },
+        { name: 'Banana Oats Protein Smoothie', time: '5 min', items: ['Rolled Oats', 'Bananas', 'Milk or Almond Milk', 'Peanut Butter'] },
+        { name: 'Soya Chunks Pepper Roast', time: '14 min', items: ['Soya Chunks', 'Onion & Garlic', 'Crushed Black Pepper', 'Lemon'] }
+      ];
+
+      function getTodayISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        return Math.floor((now - start) / 86400000);
+      }
+
+      const DEFAULT_STATE = {
+        onboarded: false,
+        name: 'Doctor',
+        nightMode: false,
+        pin: '',
+        verseOffset: 0,
+        driveMode: 'morning',
+        speechRate: 1.0,
+        bibleDaysCompleted: 0,
+        bibleLastDate: '',
+        bibleStreak: 0,
+        healthDate: getTodayISO(),
+        water: 2,
+        sleep: 7.0,
+        walkDone: false,
+        mealPage: 0,
+        tasks: [
+          { id: 1, text: 'Pick up fresh milk & eggs', done: false, source: 'Solo Home' },
+          { id: 2, text: 'Drop clinic coat at laundry', done: false, source: 'Solo Home' }
+        ],
+        prayers: [
+          { id: 1, text: 'Strength, clarity, and gentle hands for every patient I treat this week.', category: 'Patient', answered: false, date: getTodayISO() },
+          { id: 2, text: 'Thankful for safe daily travel and good friends who check in.', category: 'Gratitude', answered: true, date: getTodayISO() }
+        ],
+        bills: [
+          { id: 1, name: 'Electricity Bill', dueDay: 5, paidMonth: '' },
+          { id: 2, name: 'Home Wi-Fi & Broadband', dueDay: 10, paidMonth: '' },
+          { id: 3, name: 'Car Fuel / Service Check', dueDay: 15, paidMonth: '' },
+          { id: 4, name: 'Laundry & House Help', dueDay: 1, paidMonth: '' }
+        ],
+        audioLinks: [
+          { id: 1, title: 'Bible in a Year (Audio)', url: 'https://www.youtube.com/results?search_query=audio+bible+psalms' },
+          { id: 2, title: 'Peaceful Christian Hymns', url: 'https://www.youtube.com/results?search_query=peaceful+christian+instrumental+hymns' },
+          { id: 3, title: 'Clinical Medicine Audio Updates', url: 'https://www.youtube.com/results?search_query=internal+medicine+clinical+updates+podcast' }
+        ],
+        circle: [
+          { id: 1, name: 'Parents / Family', relation: 'Family', lastContact: getTodayISO() },
+          { id: 2, name: 'Close Friend', relation: 'Inner Circle', lastContact: getTodayISO() },
+          { id: 3, name: 'Church Fellowship', relation: 'Faith Community', lastContact: getTodayISO() }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          if (merged.healthDate !== getTodayISO()) {
+            merged.healthDate = getTodayISO();
+            merged.water = 0;
+            merged.walkDone = false;
+          }
+          return merged;
+        } catch (err) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      let state = loadState();
+      let journalUnlocked = !state.pin;
+      let selectedPrayerCat = 'Patient';
+      let selectedPrayerFilter = 'all';
+      let isSpeaking = false;
+      let breathTimer = null;
+      let recognition = null;
+      let isListening = false;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Storage full on device');
+        }
+      }
+
+      const PIN_HASH_PREFIX = 'sha256:';
+
+      function hasWebCryptoSubtle() {
+        return Boolean(
+          typeof window !== 'undefined' &&
+          window.crypto &&
+          window.crypto.subtle &&
+          typeof window.crypto.subtle.digest === 'function' &&
+          typeof TextEncoder !== 'undefined'
+        );
+      }
+
+      function isHashedPin(value) {
+        return typeof value === 'string' && value.startsWith(PIN_HASH_PREFIX) && value.length === PIN_HASH_PREFIX.length + 64;
+      }
+
+      function isPlainPin(value) {
+        return typeof value === 'string' && /^\d{4}$/.test(value);
+      }
+
+      async function hashPin(pin) {
+        const clean = String(pin || '').trim();
+        if (!clean) return '';
+        if (!hasWebCryptoSubtle()) {
+          return clean;
+        }
+        try {
+          const encoded = new TextEncoder().encode(clean);
+          const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+          const hex = Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+          return PIN_HASH_PREFIX + hex;
+        } catch (err) {
+          return clean;
+        }
+      }
+
+      async function verifyPin(entered, stored) {
+        if (!stored || typeof stored !== 'string') return false;
+        const clean = String(entered || '').trim();
+        if (!/^\d{4}$/.test(clean)) return false;
+        if (isHashedPin(stored)) {
+          if (!hasWebCryptoSubtle()) return false;
+          const candidate = await hashPin(clean);
+          return candidate === stored;
+        }
+        if (isPlainPin(stored)) {
+          return clean === stored;
+        }
+        return false;
+      }
+
+      async function migrateLegacyPinIfNeeded() {
+        if (isPlainPin(state.pin) && hasWebCryptoSubtle()) {
+          const hashed = await hashPin(state.pin);
+          if (isHashedPin(hashed)) {
+            state.pin = hashed;
+            saveState();
+          }
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastEl');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getCurrentDevotional() {
+        const idx = (getDayOfYear() + state.verseOffset) % DEVOTIONALS.length;
+        return DEVOTIONALS[(idx + DEVOTIONALS.length) % DEVOTIONALS.length];
+      }
+
+      function getCurrentMonthKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function daysSince(isoDate) {
+        if (!isoDate) return 0;
+        const past = new Date(isoDate + 'T00:00:00');
+        const now = new Date(getTodayISO() + 'T00:00:00');
+        return Math.max(0, Math.round((now - past) / 86400000));
+      }
+
+      /* Theme */
+      function applyTheme() {
+        document.body.classList.toggle('night', !!state.nightMode);
+        const icon = document.getElementById('themeIcon');
+        if (state.nightMode) {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      /* Speech Synthesis */
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isSpeaking = false;
+        document.getElementById('homeListenLabel').textContent = 'Listen Aloud';
+        document.getElementById('commutePlayLabel').textContent = 'Play Devotional';
+      }
+
+      function speakText(text, sourceBtn) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Audio read-aloud is not supported in this browser');
+          return;
+        }
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = state.speechRate || 1.0;
+        utter.lang = 'en-US';
+        utter.onend = () => stopSpeech();
+        utter.onerror = () => stopSpeech();
+        isSpeaking = true;
+        if (sourceBtn === 'home') {
+          document.getElementById('homeListenLabel').textContent = 'Stop Audio';
+        } else {
+          document.getElementById('commutePlayLabel').textContent = 'Stop Audio';
+        }
+        window.speechSynthesis.speak(utter);
+      }
+
+      function shareWhatsApp(text) {
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      /* Render Functions */
+      function renderHeaderAndHome() {
+        const now = new Date();
+        const hrs = now.getHours();
+        const part = hrs < 12 ? 'Good morning' : hrs < 17 ? 'Good afternoon' : 'Good evening';
+        document.getElementById('todayDateLabel').textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric'
+        });
+        document.getElementById('greetingHeading').textContent = part + ', ' + (state.name || 'Doctor');
+
+        const dev = getCurrentDevotional();
+        document.getElementById('verseDayBadge').textContent = 'Day ' + getDayOfYear();
+        document.getElementById('homeVerseText').textContent = '"' + dev.text + '"';
+        document.getElementById('homeVerseRef').textContent = dev.ref;
+
+        document.getElementById('homeWaterVal').textContent = state.water;
+        document.getElementById('homeSleepVal').textContent = state.sleep.toFixed(1);
+
+        const pendingTasks = state.tasks.filter(t => !t.done).length;
+        document.getElementById('snapTasksText').textContent = pendingTasks === 0
+          ? 'All errands & groceries cleared'
+          : pendingTasks + (pendingTasks === 1 ? ' item waiting' : ' items waiting');
+        document.getElementById('snapTasksBadge').textContent = String(pendingTasks);
+
+        const mKey = getCurrentMonthKey();
+        const unpaidBills = state.bills.filter(b => b.paidMonth !== mKey);
+        document.getElementById('snapBillsText').textContent = unpaidBills.length === 0
+          ? 'All monthly bills marked paid'
+          : unpaidBills.length + ' monthly bill' + (unpaidBills.length === 1 ? '' : 's') + ' open';
+        document.getElementById('snapBillsBadge').textContent = unpaidBills.length === 0 ? 'Clear' : unpaidBills.length + ' Due';
+
+        document.getElementById('snapBibleBadge').textContent = state.bibleDaysCompleted + '/365';
+        document.getElementById('snapBibleSub').textContent = state.bibleLastDate === getTodayISO()
+          ? 'Today\'s Bible reading completed'
+          : 'Tap Faith tab to mark today\'s reading';
+      }
+
+      function renderCommute() {
+        const dev = getCurrentDevotional();
+        const isMorning = state.driveMode === 'morning';
+        document.getElementById('modeMorningBtn').classList.toggle('active', isMorning);
+        document.getElementById('modeEveningBtn').classList.toggle('active', !isMorning);
+        document.getElementById('commuteAudioTitle').textContent = isMorning
+          ? 'Morning Drive Devotional'
+          : 'Evening Return Wind-Down';
+        document.getElementById('commuteAudioPreview').textContent = isMorning
+          ? dev.ref + ' — ' + dev.reflection
+          : 'Evening release: "' + dev.text + '" Take a slow breath and leave today\'s clinical weight in God\'s care.';
+        document.getElementById('commuteSpeedBadge').textContent = state.speechRate.toFixed(1) + 'x';
+        document.getElementById('commuteSpeedBtn').textContent = 'Speed: ' + state.speechRate.toFixed(1) + 'x';
+
+        const list = document.getElementById('audioLinksList');
+        if (!state.audioLinks.length) {
+          list.innerHTML = '<p class="muted-note">No audio shortcuts yet. Add your favorite worship or CME podcast link above.</p>';
+          return;
+        }
+        list.innerHTML = state.audioLinks.map(link => `
+          <div class="list-item">
+            <div class="list-left">
+              <div>
+                <div class="item-title">${escapeHtml(link.title)}</div>
+                <div class="item-sub">1-tap commute launch</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">Open</a>
+              <button class="btn btn-sm" data-del-audio="${link.id}" aria-label="Remove shortcut">&times;</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderFaith() {
+        const dev = getCurrentDevotional();
+        document.getElementById('faithVerseText').textContent = '"' + dev.text + '"';
+        document.getElementById('faithVerseRef').textContent = dev.ref;
+        document.getElementById('faithReflectionText').textContent = dev.reflection;
+
+        const pct = Math.min(100, Math.round((state.bibleDaysCompleted / 365) * 100));
+        document.getElementById('bibleProgressFill').style.width = pct + '%';
+        document.getElementById('bibleCountLabel').textContent = state.bibleDaysCompleted + ' of 365 days (' + pct + '%)';
+        document.getElementById('bibleStreakBadge').textContent = state.bibleStreak + '-day streak';
+        document.getElementById('biblePlanPassage').textContent = 'Suggested today: ' + BIBLE_READINGS[getDayOfYear() % BIBLE_READINGS.length];
+        const doneToday = state.bibleLastDate === getTodayISO();
+        const markBtn = document.getElementById('markBibleDayBtn');
+        markBtn.textContent = doneToday ? 'Completed Today' : 'Mark Today Done';
+        markBtn.disabled = doneToday;
+
+        // Prayer Journal Lock Gate
+        const hasPin = Boolean(state.pin);
+        const lockedView = document.getElementById('journalLockedView');
+        const unlockedView = document.getElementById('journalUnlockedView');
+        const lockBtn = document.getElementById('lockJournalBtn');
+        const noPinBanner = document.getElementById('noPinBanner');
+
+        if (hasPin && !journalUnlocked) {
+          lockedView.style.display = 'block';
+          unlockedView.style.display = 'none';
+          lockBtn.style.display = 'none';
+        } else {
+          lockedView.style.display = 'none';
+          unlockedView.style.display = 'block';
+          lockBtn.style.display = hasPin ? 'inline-flex' : 'none';
+          noPinBanner.style.display = hasPin ? 'none' : 'flex';
+        }
+
+        const filtered = state.prayers.filter(p => {
+          if (selectedPrayerFilter === 'active') return !p.answered;
+          if (selectedPrayerFilter === 'answered') return p.answered;
+          return true;
+        });
+
+        const pList = document.getElementById('prayerList');
+        if (!filtered.length) {
+          pList.innerHTML = '<p class="muted-note">No prayers in this view yet.</p>';
+          return;
+        }
+        pList.innerHTML = filtered.map(p => `
+          <div class="list-item">
+            <div class="list-left">
+              <button class="check-circle ${p.answered ? 'done' : ''}" data-toggle-prayer="${p.id}" aria-label="Toggle answered">
+                ${p.answered ? '&#10003;' : ''}
+              </button>
+              <div>
+                <div class="item-title ${p.answered ? 'done' : ''}">${escapeHtml(p.text)}</div>
+                <div class="item-sub">
+                  <span class="badge ${p.answered ? 'badge-sage' : 'badge-accent'}">${escapeHtml(p.category)}</span>
+                  &nbsp;${p.answered ? 'Answered' : 'Praying'} &middot; ${escapeHtml(p.date)}
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-sm" data-del-prayer="${p.id}" aria-label="Delete prayer">&times;</button>
+          </div>
+        `).join('');
+      }
+
+      function renderSoloHome() {
+        const tList = document.getElementById('tasksList');
+        if (!state.tasks.length) {
+          tList.innerHTML = '<p class="muted-note">Your grocery and errand list is clear.</p>';
+        } else {
+          tList.innerHTML = state.tasks.map(t => `
+            <div class="list-item">
+              <div class="list-left">
+                <button class="check-circle ${t.done ? 'done' : ''}" data-toggle-task="${t.id}" aria-label="Toggle done">
+                  ${t.done ? '&#10003;' : ''}
+                </button>
+                <div>
+                  <div class="item-title ${t.done ? 'done' : ''}">${escapeHtml(t.text)}</div>
+                  <div class="item-sub">${escapeHtml(t.source || 'Solo Home')}</div>
+                </div>
+              </div>
+              <button class="btn btn-sm" data-del-task="${t.id}" aria-label="Delete task">&times;</button>
+            </div>
+          `).join('');
+        }
+
+        // Meals (show 4 at a time, rotatable)
+        const start = (state.mealPage % 2) * 4;
+        const meals = BACHELOR_MEALS.slice(start, start + 4);
+        document.getElementById('mealsList').innerHTML = meals.map((m, idx) => `
+          <div class="meal-item">
+            <div class="meal-head">
+              <span class="meal-name">${escapeHtml(m.name)}</span>
+              <span class="badge badge-accent">${escapeHtml(m.time)}</span>
+            </div>
+            <div class="item-sub" style="margin-bottom:8px;">${escapeHtml(m.items.join(' • '))}</div>
+            <button class="btn btn-sm" data-add-meal="${start + idx}">+ Add Ingredients to Groceries</button>
+          </div>
+        `).join('');
+
+        // Monthly Bills
+        const mKey = getCurrentMonthKey();
+        const bList = document.getElementById('billsList');
+        if (!state.bills.length) {
+          bList.innerHTML = '<p class="muted-note">No recurring bills added yet.</p>';
+        } else {
+          bList.innerHTML = state.bills.map(b => {
+            const paid = b.paidMonth === mKey;
+            return `
+              <div class="list-item">
+                <div class="list-left">
+                  <button class="check-circle ${paid ? 'done' : ''}" data-toggle-bill="${b.id}" aria-label="Toggle bill paid">
+                    ${paid ? '&#10003;' : ''}
+                  </button>
+                  <div>
+                    <div class="item-title ${paid ? 'done' : ''}">${escapeHtml(b.name)}</div>
+                    <div class="item-sub">Due day ${b.dueDay} &middot; ${paid ? 'Paid this month' : 'Pending'}</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm" data-del-bill="${b.id}" aria-label="Remove bill">&times;</button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderUnwind() {
+        document.getElementById('unwindWaterVal').textContent = state.water;
+        document.getElementById('unwindSleepVal').textContent = state.sleep.toFixed(1);
+        const walkBtn = document.getElementById('walkToggleBtn');
+        walkBtn.textContent = state.walkDone ? 'Completed' : 'Mark Done';
+        walkBtn.className = 'btn btn-sm ' + (state.walkDone ? 'btn-sage' : 'btn-primary');
+
+        const cList = document.getElementById('circleList');
+        if (!state.circle.length) {
+          cList.innerHTML = '<p class="muted-note">Add 3–5 close friends or family members to stay connected.</p>';
+          return;
+        }
+        cList.innerHTML = state.circle.map(c => {
+          const days = daysSince(c.lastContact);
+          const label = days === 0 ? 'Connected today' : days + (days === 1 ? ' day ago' : ' days ago');
+          return `
+            <div class="list-item">
+              <div class="list-left">
+                <div>
+                  <div class="item-title">${escapeHtml(c.name)}</div>
+                  <div class="item-sub">${escapeHtml(c.relation)} &middot; ${label}</div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-sage btn-sm" data-log-circle="${c.id}">Checked In</button>
+                <button class="btn btn-sm" data-wa-circle="${c.id}">WhatsApp</button>
+                <button class="btn btn-sm" data-del-circle="${c.id}" aria-label="Remove person">&times;</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderHeaderAndHome();
+        renderCommute();
+        renderFaith();
+        renderSoloHome();
+        renderUnwind();
+      }
+
+      /* Tab Navigation */
+      function switchTab(tabName) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const target = document.getElementById('screen-' + tabName);
+        if (target) target.classList.add('active');
+        const btn = document.querySelector('.nav-btn[data-tab="' + tabName + '"]');
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('jumpCommuteBtn').addEventListener('click', () => switchTab('commute'));
+      document.getElementById('jumpHomeTasksBtn').addEventListener('click', () => switchTab('homeadmin'));
+
+      /* Theme & Settings */
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.nightMode = !state.nightMode;
+        saveState();
+        applyTheme();
+        showToast(state.nightMode ? 'Night Mode enabled' : 'Warm Parchment Mode enabled');
+      });
+
+      function openSettings() {
+        document.getElementById('settingsNameInput').value = state.name || '';
+        const pinInput = document.getElementById('settingsPinInput');
+        const removePinBtn = document.getElementById('removePinBtn');
+        pinInput.value = '';
+        if (state.pin) {
+          pinInput.placeholder = 'PIN set — leave blank to keep';
+          if (removePinBtn) removePinBtn.style.display = 'inline-flex';
+        } else {
+          pinInput.placeholder = '4 digits';
+          if (removePinBtn) removePinBtn.style.display = 'none';
+        }
+        document.getElementById('settingsModal').classList.add('open');
+      }
+
+      document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+      document.getElementById('quickSetPinBtn').addEventListener('click', openSettings);
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
+
+      const removePinBtnEl = document.getElementById('removePinBtn');
+      if (removePinBtnEl) {
+        removePinBtnEl.addEventListener('click', () => {
+          state.pin = '';
+          journalUnlocked = true;
+          document.getElementById('settingsPinInput').value = '';
+          document.getElementById('settingsPinInput').placeholder = '4 digits';
+          removePinBtnEl.style.display = 'none';
+          saveState();
+          renderAll();
+          showToast('Prayer journal PIN removed');
+        });
+      }
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+        const newName = document.getElementById('settingsNameInput').value.trim();
+        const newPin = document.getElementById('settingsPinInput').value.trim();
+        if (newPin && !/^\d{4}$/.test(newPin)) {
+          showToast('PIN must be exactly 4 digits');
+          return;
+        }
+        state.name = newName || 'Doctor';
+        if (newPin) {
+          state.pin = await hashPin(newPin);
+        }
+        if (!state.pin) journalUnlocked = true;
+        saveState();
+        renderAll();
+        document.getElementById('settingsModal').classList.remove('open');
+        showToast('Preferences saved');
+      });
+
+      /* Welcome Modal */
+      if (!state.onboarded) {
+        document.getElementById('welcomeModal').classList.add('open');
+      }
+
+      document.getElementById('welcomeSaveBtn').addEventListener('click', async () => {
+        const nm = document.getElementById('welcomeNameInput').value.trim();
+        const pin = document.getElementById('welcomePinInput').value.trim();
+        if (pin && !/^\d{4}$/.test(pin)) {
+          showToast('PIN must be 4 digits or left blank');
+          return;
+        }
+        state.name = nm || 'Doctor';
+        state.pin = pin ? await hashPin(pin) : '';
+        state.onboarded = true;
+        journalUnlocked = !state.pin;
+        saveState();
+        renderAll();
+        document.getElementById('welcomeModal').classList.remove('open');
+        showToast('Welcome, ' + state.name);
+      });
+
+      document.getElementById('welcomeSkipBtn').addEventListener('click', () => {
+        state.onboarded = true;
+        saveState();
+        document.getElementById('welcomeModal').classList.remove('open');
+      });
+
+      /* Home & Faith Audio + Share */
+      document.getElementById('homeListenBtn').addEventListener('click', () => {
+        const dev = getCurrentDevotional();
+        speakText(dev.ref + '. ' + dev.text + ' ' + dev.reflection, 'home');
+      });
+
+      document.getElementById('homeShareBtn').addEventListener('click', () => {
+        const dev = getCurrentDevotional();
+        shareWhatsApp('"' + dev.text + '"\n— ' + dev.ref + '\n\n' + dev.reflection + '\n(Shared via GraceRoad)');
+      });
+
+      document.getElementById('faithListenBtn').addEventListener('click', () => {
+        const dev = getCurrentDevotional();
+        speakText(dev.ref + '. ' + dev.text + ' ' + dev.reflection, 'commute');
+      });
+
+      document.getElementById('faithShareBtn').addEventListener('click', () => {
+        const dev = getCurrentDevotional();
+        shareWhatsApp('"' + dev.text + '"\n— ' + dev.ref + '\n\n' + dev.reflection);
+      });
+
+      document.getElementById('nextVerseBtn').addEventListener('click', () => {
+        stopSpeech();
+        state.verseOffset += 1;
+        saveState();
+        renderHeaderAndHome();
+        renderCommute();
+        renderFaith();
+      });
+
+      /* Commute Controls */
+      document.querySelectorAll('[data-drive]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeech();
+          state.driveMode = btn.dataset.drive;
+          saveState();
+          renderCommute();
+        });
+      });
+
+      document.getElementById('commutePlayBtn').addEventListener('click', () => {
+        const dev = getCurrentDevotional();
+        const script = state.driveMode === 'morning'
+          ? 'Good morning, ' + state.name + '. Today\'s verse from ' + dev.ref + '. ' + dev.text + ' Reflection: ' + dev.reflection + ' Wishing you a calm and steady day ahead.'
+          : 'Welcome off duty, ' + state.name + '. Take a slow breath as you head home. ' + dev.ref + '. ' + dev.text + ' Release today\'s weight and rest peacefully tonight.';
+        speakText(script, 'commute');
+      });
+
+      document.getElementById('commuteSpeedBtn').addEventListener('click', () => {
+        const rates = [0.9, 1.0, 1.15];
+        const nextIdx = (rates.indexOf(state.speechRate) + 1) % rates.length;
+        state.speechRate = rates[nextIdx];
+        saveState();
+        renderCommute();
+        showToast('Audio speed: ' + state.speechRate.toFixed(1) + 'x');
+      });
+
+      /* Voice-to-Task Capture */
+      function addTask(text, source) {
+        const clean = text.trim();
+        if (!clean) return;
+        state.tasks.unshift({ id: Date.now(), text: clean, done: false, source: source || 'Solo Home' });
+        saveState();
+        renderHeaderAndHome();
+        renderSoloHome();
+        showToast('Added to checklist: ' + clean);
+      }
+
+      document.getElementById('commuteQuickAddBtn').addEventListener('click', () => {
+        const inp = document.getElementById('commuteQuickTaskInput');
+        if (!inp.value.trim()) return;
+        addTask(inp.value, 'From Commute');
+        inp.value = '';
+      });
+
+      document.getElementById('voiceCaptureBtn').addEventListener('click', () => {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast('Voice mic unavailable here — use the quick input below');
+          document.getElementById('commuteQuickTaskInput').focus();
+          return;
+        }
+        if (isListening && recognition) {
+          recognition.stop();
+          return;
+        }
+        recognition = new SpeechRec();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        isListening = true;
+        document.getElementById('voiceCaptureBtn').classList.add('listening');
+        document.getElementById('voiceStatusText').textContent = 'Listening... speak your reminder now';
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          addTask(transcript, 'Voice Commute');
+        };
+        recognition.onerror = () => {
+          showToast('Could not hear clearly — try again or type below');
+        };
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById('voiceCaptureBtn').classList.remove('listening');
+          document.getElementById('voiceStatusText').textContent = 'Tap mic to speak an errand or note';
+        };
+        recognition.start();
+      });
+
+      /* Audio Links */
+      document.getElementById('toggleAddLinkBtn').addEventListener('click', () => {
+        const f = document.getElementById('addLinkForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('saveAudioLinkBtn').addEventListener('click', () => {
+        const title = document.getElementById('newAudioTitle').value.trim();
+        const url = document.getElementById('newAudioUrl').value.trim();
+        if (!title || !/^https?:\/\//i.test(url)) {
+          showToast('Enter a title and valid https:// link');
+          return;
+        }
+        state.audioLinks.push({ id: Date.now(), title, url });
+        document.getElementById('newAudioTitle').value = '';
+        document.getElementById('newAudioUrl').value = '';
+        document.getElementById('addLinkForm').style.display = 'none';
+        saveState();
+        renderCommute();
+        showToast('Audio shortcut saved');
+      });
+
+      document.getElementById('audioLinksList').addEventListener('click', (e) => {
+        const id = e.target.getAttribute('data-del-audio');
+        if (!id) return;
+        state.audioLinks = state.audioLinks.filter(a => String(a.id) !== id);
+        saveState();
+        renderCommute();
+      });
+
+      /* Bible Tracker */
+      document.getElementById('markBibleDayBtn').addEventListener('click', () => {
+        if (state.bibleLastDate === getTodayISO()) return;
+        state.bibleDaysCompleted = Math.min(365, state.bibleDaysCompleted + 1);
+        state.bibleStreak += 1;
+        state.bibleLastDate = getTodayISO();
+        saveState();
+        renderHeaderAndHome();
+        renderFaith();
+        showToast('Bible reading logged for today');
+      });
+
+      /* Prayer Journal */
+      async function attemptUnlockJournal() {
+        const inputEl = document.getElementById('unlockPinInput');
+        const entered = inputEl.value.trim();
+        if (!/^\d{4}$/.test(entered)) {
+          showToast('Incorrect 4-digit PIN');
+          return;
+        }
+        const ok = await verifyPin(entered, state.pin);
+        if (ok) {
+          await migrateLegacyPinIfNeeded();
+          journalUnlocked = true;
+          inputEl.value = '';
+          renderFaith();
+          showToast('Prayer journal unlocked');
+        } else {
+          showToast('Incorrect 4-digit PIN');
+        }
+      }
+
+      document.getElementById('unlockPinBtn').addEventListener('click', () => {
+        attemptUnlockJournal().catch(() => showToast('Could not verify PIN'));
+      });
+      document.getElementById('unlockPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          attemptUnlockJournal().catch(() => showToast('Could not verify PIN'));
+        }
+      });
+
+      document.getElementById('lockJournalBtn').addEventListener('click', () => {
+        journalUnlocked = false;
+        renderFaith();
+        showToast('Prayer journal locked');
+      });
+
+      document.getElementById('prayerCategoryChips').addEventListener('click', (e) => {
+        const cat = e.target.getAttribute('data-cat');
+        if (!cat) return;
+        selectedPrayerCat = cat;
+        document.querySelectorAll('#prayerCategoryChips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      });
+
+      document.getElementById('prayerFilterChips').addEventListener('click', (e) => {
+        const flt = e.target.getAttribute('data-filter');
+        if (!flt) return;
+        selectedPrayerFilter = flt;
+        document.querySelectorAll('#prayerFilterChips .chip').forEach(c => c.classList.toggle('active', c.dataset.filter === flt));
+        renderFaith();
+      });
+
+      document.getElementById('addPrayerBtn').addEventListener('click', () => {
+        const inp = document.getElementById('prayerInput');
+        const txt = inp.value.trim();
+        if (!txt) {
+          showToast('Write a short prayer or gratitude note first');
+          return;
+        }
+        state.prayers.unshift({
+          id: Date.now(),
+          text: txt,
+          category: selectedPrayerCat,
+          answered: false,
+          date: getTodayISO()
+        });
+        inp.value = '';
+        saveState();
+        renderFaith();
+        showToast('Saved to private prayer journal');
+      });
+
+      document.getElementById('prayerList').addEventListener('click', (e) => {
+        const toggleId = e.target.getAttribute('data-toggle-prayer');
+        const delId = e.target.getAttribute('data-del-prayer');
+        if (toggleId) {
+          const item = state.prayers.find(p => String(p.id) === toggleId);
+          if (item) {
+            item.answered = !item.answered;
+            saveState();
+            renderFaith();
+          }
+        } else if (delId) {
+          state.prayers = state.prayers.filter(p => String(p.id) !== delId);
+          saveState();
+          renderFaith();
+        }
+      });
+
+      /* Solo Home: Tasks, Meals, Bills */
+      document.getElementById('addTaskBtn').addEventListener('click', () => {
+        const inp = document.getElementById('newTaskInput');
+        if (!inp.value.trim()) return;
+        addTask(inp.value, 'Solo Home');
+        inp.value = '';
+      });
+
+      document.getElementById('clearDoneTasksBtn').addEventListener('click', () => {
+        state.tasks = state.tasks.filter(t => !t.done);
+        saveState();
+        renderHeaderAndHome();
+        renderSoloHome();
+        showToast('Cleared completed items');
+      });
+
+      document.getElementById('tasksList').addEventListener('click', (e) => {
+        const toggleId = e.target.getAttribute('data-toggle-task');
+        const delId = e.target.getAttribute('data-del-task');
+        if (toggleId) {
+          const t = state.tasks.find(x => String(x.id) === toggleId);
+          if (t) t.done = !t.done;
+          saveState();
+          renderHeaderAndHome();
+          renderSoloHome();
+        } else if (delId) {
+          state.tasks = state.tasks.filter(x => String(x.id) !== delId);
+          saveState();
+          renderHeaderAndHome();
+          renderSoloHome();
+        }
+      });
+
+      document.getElementById('shuffleMealsBtn').addEventListener('click', () => {
+        state.mealPage = (state.mealPage + 1) % 2;
+        saveState();
+        renderSoloHome();
+      });
+
+      document.getElementById('mealsList').addEventListener('click', (e) => {
+        const idx = e.target.getAttribute('data-add-meal');
+        if (idx === null) return;
+        const meal = BACHELOR_MEALS[Number(idx)];
+        if (!meal) return;
+        meal.items.forEach((ing, i) => {
+          state.tasks.unshift({ id: Date.now() + i, text: ing, done: false, source: meal.name });
+        });
+        saveState();
+        renderHeaderAndHome();
+        renderSoloHome();
+        showToast('Added ' + meal.items.length + ' ingredients to groceries');
+      });
+
+      document.getElementById('toggleAddBillBtn').addEventListener('click', () => {
+        const f = document.getElementById('addBillForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('saveBillBtn').addEventListener('click', () => {
+        const name = document.getElementById('newBillName').value.trim();
+        const dueDay = Math.min(31, Math.max(1, Number(document.getElementById('newBillDay').value) || 5));
+        if (!name) {
+          showToast('Enter a bill name');
+          return;
+        }
+        state.bills.push({ id: Date.now(), name, dueDay, paidMonth: '' });
+        document.getElementById('newBillName').value = '';
+        document.getElementById('newBillDay').value = '';
+        document.getElementById('addBillForm').style.display = 'none';
+        saveState();
+        renderHeaderAndHome();
+        renderSoloHome();
+        showToast('Recurring bill added');
+      });
+
+      document.getElementById('billsList').addEventListener('click', (e) => {
+        const toggleId = e.target.getAttribute('data-toggle-bill');
+        const delId = e.target.getAttribute('data-del-bill');
+        const mKey = getCurrentMonthKey();
+        if (toggleId) {
+          const b = state.bills.find(x => String(x.id) === toggleId);
+          if (b) b.paidMonth = b.paidMonth === mKey ? '' : mKey;
+          saveState();
+          renderHeaderAndHome();
+          renderSoloHome();
+        } else if (delId) {
+          state.bills = state.bills.filter(x => String(x.id) !== delId);
+          saveState();
+          renderHeaderAndHome();
+          renderSoloHome();
+        }
+      });
+
+      /* Health Trackers (Home + Unwind synced) */
+      document.addEventListener('click', (e) => {
+        const wDelta = e.target.getAttribute('data-water');
+        const sDelta = e.target.getAttribute('data-sleep');
+        if (wDelta !== null) {
+          state.water = Math.max(0, Math.min(16, state.water + Number(wDelta)));
+          saveState();
+          renderHeaderAndHome();
+          renderUnwind();
+        } else if (sDelta !== null) {
+          state.sleep = Math.max(0, Math.min(14, Math.round((state.sleep + Number(sDelta)) * 10) / 10));
+          saveState();
+          renderHeaderAndHome();
+          renderUnwind();
+        }
+      });
+
+      document.getElementById('walkToggleBtn').addEventListener('click', () => {
+        state.walkDone = !state.walkDone;
+        saveState();
+        renderUnwind();
+        showToast(state.walkDone ? '20-min walk completed' : 'Walk unmarked');
+      });
+
+      /* 4-7-8 Breathing Timer */
+      const BREATH_STEPS = [
+        { phase: 'Inhale', cls: 'inhale', secs: 4 },
+        { phase: 'Hold', cls: 'hold', secs: 7 },
+        { phase: 'Exhale', cls: 'exhale', secs: 8 }
+      ];
+      let breathStepIdx = 0;
+      let breathSecLeft = 4;
+
+      function resetBreathing() {
+        clearInterval(breathTimer);
+        breathTimer = null;
+        breathStepIdx = 0;
+        breathSecLeft = 4;
+        const ring = document.getElementById('breathRing');
+        ring.className = 'breath-ring';
+        document.getElementById('breathPhase').textContent = 'Ready';
+        document.getElementById('breathCount').textContent = '4-7-8';
+        document.getElementById('breathStartBtn').textContent = 'Start Breathing';
+      }
+
+      document.getElementById('breathStartBtn').addEventListener('click', () => {
+        if (breathTimer) {
+          clearInterval(breathTimer);
+          breathTimer = null;
+          document.getElementById('breathStartBtn').textContent = 'Resume';
+          return;
+        }
+        document.getElementById('breathStartBtn').textContent = 'Pause';
+        function tick() {
+          const step = BREATH_STEPS[breathStepIdx];
+          document.getElementById('breathRing').className = 'breath-ring ' + step.cls;
+          document.getElementById('breathPhase').textContent = step.phase;
+          document.getElementById('breathCount').textContent = String(breathSecLeft);
+          breathSecLeft -= 1;
+          if (breathSecLeft < 0) {
+            breathStepIdx = (breathStepIdx + 1) % BREATH_STEPS.length;
+            breathSecLeft = BREATH_STEPS[breathStepIdx].secs;
+          }
+        }
+        tick();
+        breathTimer = setInterval(tick, 1000);
+      });
+
+      document.getElementById('breathResetBtn').addEventListener('click', resetBreathing);
+
+      document.getElementById('releaseDumpBtn').addEventListener('click', () => {
+        const box = document.getElementById('brainDumpInput');
+        if (!box.value.trim()) {
+          showToast('Write a quick thought to release first');
+          return;
+        }
+        box.value = '';
+        showToast('Released. Wishing you a peaceful evening.');
+      });
+
+      /* Inner Circle */
+      document.getElementById('toggleAddPersonBtn').addEventListener('click', () => {
+        const f = document.getElementById('addPersonForm');
+        f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('savePersonBtn').addEventListener('click', () => {
+        const name = document.getElementById('newPersonName').value.trim();
+        const relation = document.getElementById('newPersonRelation').value.trim() || 'Close Circle';
+        if (!name) {
+          showToast('Enter a name');
+          return;
+        }
+        state.circle.push({ id: Date.now(), name, relation, lastContact: getTodayISO() });
+        document.getElementById('newPersonName').value = '';
+        document.getElementById('newPersonRelation').value = '';
+        document.getElementById('addPersonForm').style.display = 'none';
+        saveState();
+        renderUnwind();
+        showToast('Added to Inner Circle');
+      });
+
+      document.getElementById('circleList').addEventListener('click', (e) => {
+        const logId = e.target.getAttribute('data-log-circle');
+        const waId = e.target.getAttribute('data-wa-circle');
+        const delId = e.target.getAttribute('data-del-circle');
+        if (logId) {
+          const p = state.circle.find(x => String(x.id) === logId);
+          if (p) {
+            p.lastContact = getTodayISO();
+            saveState();
+            renderUnwind();
+            showToast('Check-in logged for ' + p.name);
+          }
+        } else if (waId) {
+          const p = state.circle.find(x => String(x.id) === waId);
+          if (p) {
+            shareWhatsApp('Hi ' + p.name + ', thinking of you today! Hope you are doing well.');
+          }
+        } else if (delId) {
+          state.circle = state.circle.filter(x => String(x.id) !== delId);
+          saveState();
+          renderUnwind();
+        }
+      });
+
+      /* Backup, Restore & Reset */
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'graceroad-backup-' + getTodayISO() + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Backup file downloaded');
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('Invalid backup structure');
+            }
+            state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            await migrateLegacyPinIfNeeded();
+            journalUnlocked = !state.pin;
+            saveState();
+            renderAll();
+            document.getElementById('settingsModal').classList.remove('open');
+            showToast('Backup restored successfully');
+          } catch (err) {
+            showToast('Invalid backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        if (!window.confirm('Reset all GraceRoad local data on this phone?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        state.onboarded = true;
+        journalUnlocked = true;
+        saveState();
+        renderAll();
+        document.getElementById('settingsModal').classList.remove('open');
+        showToast('App reset to defaults');
+      });
+
+      /* Register Service Worker safely when hosted over HTTPS or localhost */
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      migrateLegacyPinIfNeeded().catch(() => {});
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

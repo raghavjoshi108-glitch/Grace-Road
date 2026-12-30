@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "GraceRoad — Daily Companion",
+  "short_name": "GraceRoad",
+  "description": "Private offline-first daily companion for commute audio, Christian faith, solo living, and post-shift rest.",
+  "categories": ["lifestyle", "health", "books"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F1E7",
+  "theme_color": "#2D1D14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

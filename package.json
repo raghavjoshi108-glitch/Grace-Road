@@ -1,0 +1,11 @@
+{
+  "name": "grace-road",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private offline-first daily companion PWA for commute audio, Christian faith, solo living, and post-shift rest.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check sw.js",
+    "test": "node --test tests/server.test.js"
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B261B"/>
+      <stop offset="100%" stop-color="#22150E"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2C166"/>
+      <stop offset="100%" stop-color="#C87A20"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="6"/>
+  <!-- Minimal Cross -->
+  <rect x="242" y="106" width="28" height="168" rx="14" fill="url(#gold)"/>
+  <rect x="192" y="152" width="128" height="28" rx="14" fill="url(#gold)"/>
+  <!-- Winding Road Horizon -->
+  <path d="M132 394 C180 330, 224 320, 256 296 C288 320, 332 330, 380 394" fill="none" stroke="#F6F1E7" stroke-width="20" stroke-linecap="round" stroke-opacity="0.92"/>
+  <path d="M256 322 L256 392" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 16"/>
+</svg>
