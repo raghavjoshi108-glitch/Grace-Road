@@ -1626,10 +1626,67 @@
         }
       }
 
-      /* Realistic Female Audio Player (replaces robotic browser TTS) */
+      /* Close-to-Mic Intimate Female Audio Player (studio proximity mastering) */
       let activeAudio = null;
       let audioGapTimer = null;
       let audioRunToken = 0;
+      let studioCtx = null;
+      let studioInput = null;
+
+      function ensureCloseMicChain() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!studioCtx) {
+          studioCtx = new AudioCtx();
+          // 1. High-pass rumble trim so proximity boost stays clean and silky
+          const hp = studioCtx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 65;
+
+          // 2. Proximity effect: warm close-to-mic low-shelf body
+          const proximity = studioCtx.createBiquadFilter();
+          proximity.type = 'lowshelf';
+          proximity.frequency.value = 145;
+          proximity.gain.value = 4.5;
+
+          // 3. Soften thin digital upper-mids
+          const soften = studioCtx.createBiquadFilter();
+          soften.type = 'peaking';
+          soften.frequency.value = 2400;
+          soften.Q.value = 1.2;
+          soften.gain.value = -2.0;
+
+          // 4. Subtle intimate breath/air presence
+          const air = studioCtx.createBiquadFilter();
+          air.type = 'highshelf';
+          air.frequency.value = 6500;
+          air.gain.value = 2.5;
+
+          // 5. Gentle intimate compressor to bring quiet whispered details forward
+          const comp = studioCtx.createDynamicsCompressor();
+          comp.threshold.value = -24;
+          comp.knee.value = 18;
+          comp.ratio.value = 3.5;
+          comp.attack.value = 0.012;
+          comp.release.value = 0.22;
+
+          // 6. Warm balanced output gain
+          const outGain = studioCtx.createGain();
+          outGain.gain.value = 1.12;
+
+          hp.connect(proximity);
+          proximity.connect(soften);
+          soften.connect(air);
+          air.connect(comp);
+          comp.connect(outGain);
+          outGain.connect(studioCtx.destination);
+          studioInput = hp;
+        }
+        if (studioCtx.state === 'suspended') {
+          studioCtx.resume().catch(() => {});
+        }
+        return studioInput;
+      }
 
       function stopSpeech() {
         audioRunToken += 1;
@@ -1663,6 +1720,10 @@
           document.getElementById('commutePlayLabel').textContent = 'Stop Audio';
         }
 
+        const chainInput = (() => {
+          try { return ensureCloseMicChain(); } catch { return null; }
+        })();
+
         let idx = 0;
         const playNext = () => {
           if (token !== audioRunToken) return;
@@ -1676,13 +1737,22 @@
           audio.preservesPitch = true;
           activeAudio = audio;
 
+          if (chainInput && studioCtx) {
+            try {
+              const srcNode = studioCtx.createMediaElementSource(audio);
+              srcNode.connect(chainInput);
+            } catch {
+              // Fallback to direct element playback if Web Audio routing is unavailable
+            }
+          }
+
           audio.onended = () => {
             if (token !== audioRunToken) return;
             idx += 1;
             if (idx >= urls.length) {
               stopSpeech();
             } else {
-              audioGapTimer = setTimeout(playNext, 380);
+              audioGapTimer = setTimeout(playNext, 420);
             }
           };
 
