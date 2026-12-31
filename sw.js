@@ -1,4 +1,4 @@
-const CACHE_NAME = 'graceroad-v1.4';
+const CACHE_NAME = 'graceroad-v1.5';
 const CORE_ASSETS = [
   './',
   './index.html',

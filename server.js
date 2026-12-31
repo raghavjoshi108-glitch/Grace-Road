@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const APP_ROOT = __dirname;
 const APP_NAME = 'grace-road';
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 
 const ALLOWED_STATIC_FILES = new Map([
   ['/index.html', { file: 'index.html', cache: 'no-cache' }],
