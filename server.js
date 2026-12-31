@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const APP_ROOT = __dirname;
 const APP_NAME = 'grace-road';
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 
 const ALLOWED_STATIC_FILES = new Map([
   ['/index.html', { file: 'index.html', cache: 'no-cache' }],
@@ -26,7 +26,7 @@ const MIME_TYPES = {
   '.mp3': 'audio/mpeg'
 };
 
-const AUDIO_ROUTE_RE = /^\/audio\/([a-z0-9-]+\.mp3)$/;
+const AUDIO_ROUTE_RE = /^\/audio\/((?:[a-z0-9-]+\/)?[a-z0-9-]+\.mp3)$/;
 
 function applySecurityHeaders(res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');

@@ -197,7 +197,8 @@ describe('index.html inline scripts', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.doesNotMatch(html, /speechSynthesis|SpeechSynthesisUtterance/);
     assert.match(html, /playAudioQueue/);
-    assert.match(html, /\.\/audio\/dev-/);
+    assert.match(html, /renderVoicePicker/);
+    assert.match(html, /\.\/audio\//);
   });
 });
 
